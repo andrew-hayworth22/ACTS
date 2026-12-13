@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\API\StargateAPI.csproj" />
+    <ProjectReference Include="..\StargateAPI\StargateAPI.csproj" />
   </ItemGroup>
 
   <ItemGroup>

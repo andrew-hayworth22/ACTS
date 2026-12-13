@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace StargateAPI.Business.Data
 {
-    [Table("AstronautDuty")]
+    [Table("Duty")]
     public class AstronautDuty
     {
         public int Id { get; set; }
@@ -13,11 +13,11 @@ namespace StargateAPI.Business.Data
 
         public string Rank { get; set; } = string.Empty;
 
-        public string DutyTitle { get; set; } = string.Empty;
+        public string Title { get; set; } = string.Empty;
 
-        public DateTime DutyStartDate { get; set; }
+        public DateTime StartDate { get; set; }
 
-        public DateTime? DutyEndDate { get; set; }
+        public DateTime? EndDate { get; set; }
 
         public virtual Person Person { get; set; }
     }

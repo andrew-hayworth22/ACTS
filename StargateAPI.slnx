@@ -1,4 +1,9 @@
 <Solution>
-  <Project Path="API/StargateAPI.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="StargateAPI.Tests/StargateAPI.Tests.csproj" Id="a5640ab8-3ee1-4acf-80e3-691c3d81460e" />
+  <Project Path="StargateAPI/StargateAPI.csproj" />
 </Solution>

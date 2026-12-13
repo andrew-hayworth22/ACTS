@@ -7,7 +7,6 @@ namespace StargateAPI.Business.Data
     {
         public IDbConnection Connection => Database.GetDbConnection();
         public DbSet<Person> People { get; set; }
-        public DbSet<AstronautDetail> AstronautDetails { get; set; }
         public DbSet<AstronautDuty> AstronautDuties { get; set; }
 
         public StargateContext(DbContextOptions<StargateContext> options)
@@ -41,26 +40,14 @@ namespace StargateAPI.Business.Data
                     }
                 );
 
-            modelBuilder.Entity<AstronautDetail>()
-                .HasData(
-                    new AstronautDetail
-                    {
-                        Id = 1,
-                        PersonId = 1,
-                        CurrentRank = "1LT",
-                        CurrentDutyTitle = "Commander",
-                        CareerStartDate = DateTime.Now
-                    }
-                );
-
             modelBuilder.Entity<AstronautDuty>()
                 .HasData(
                     new AstronautDuty
                     {
                         Id = 1,
                         PersonId = 1,
-                        DutyStartDate = DateTime.Now,
-                        DutyTitle = "Commander",
+                        StartDate = DateTime.Now,
+                        Title = "Commander",
                         Rank = "1LT"
                     }
                 );

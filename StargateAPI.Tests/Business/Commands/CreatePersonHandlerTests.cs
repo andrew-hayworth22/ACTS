@@ -29,7 +29,7 @@ namespace StargateAPI.Tests.Business.Commands
             var result = await handler.Handle(command, CancellationToken.None);
 
             // Assert
-            Assert.True(result.Success);
+            Assert.NotEqual(0, result.Id);
             var savedPerson = await _db.Context.People.SingleAsync();
             Assert.Equal(command.Name, savedPerson.Name);
         }
