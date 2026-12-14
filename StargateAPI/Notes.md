@@ -10,9 +10,11 @@ If this were live in production, I would instead:
 - Keep the original endpoints working and ship the new design as a new API version.
 - Leave the initial migration untouched and add new migrations for each schema change.
 
-### AI development tools are able to be used
+### AI Tooling
 
-
+I used Claude as a pair programmer throughout to refresh myself on .NET and EF idioms quickly and to talk through design options.
+I typed and reviewed the code myself, and the decisions are mine.
+In a production environment, I would ensure that the tooling meets our security expectations and that no confidential data is given to the LLM.
 
 ### Business logic assumptions
 
@@ -84,3 +86,7 @@ I could have kept Dapper for reads and EF for writes, but standardized on EF for
 ### Testing
 
 Added the `StargateAPI.Tests` xUnit project complete with tests for the handlers and the API endpoints.
+
+### Angular Frontend
+
+An Angular application with people list and detail screens lives at StargateUI.
