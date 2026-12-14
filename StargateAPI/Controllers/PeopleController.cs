@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using StargateAPI.Business.Commands;
 using StargateAPI.Business.Queries;
-using System.Net;
+using StargateAPI.Contracts;
 
 namespace StargateAPI.Controllers
 {
@@ -39,11 +39,11 @@ namespace StargateAPI.Controllers
         }
 
         [HttpPost("")]
-        public async Task<IActionResult> CreatePerson([FromBody] string name)
+        public async Task<IActionResult> CreatePerson([FromBody] CreatePersonRequest request)
         {
-            var result = await _mediator.Send(new CreatePerson()
+            var result = await _mediator.Send(new CreatePersonCommand()
             {
-                Name = name
+                Name = request.Name
             });
 
             return Ok(result);

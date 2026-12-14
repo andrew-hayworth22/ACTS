@@ -6,6 +6,7 @@ namespace StargateAPI.Business.Data
     public class StargateContext : DbContext
     {
         public IDbConnection Connection => Database.GetDbConnection();
+        public DbSet<Log> Logs { get; set; }
         public DbSet<Person> People { get; set; }
         public DbSet<AstronautDuty> AstronautDuties { get; set; }
 
@@ -17,40 +18,32 @@ namespace StargateAPI.Business.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(StargateContext).Assembly);
-
-            //SeedData(modelBuilder);
-
             base.OnModelCreating(modelBuilder);
         }
 
-        private static void SeedData(ModelBuilder modelBuilder)
+        public async Task SeedDataAsync()
         {
-            //add seed data
-            modelBuilder.Entity<Person>()
-                .HasData(
-                    new Person
-                    {
-                        Id = 1,
-                        Name = "John Doe"
-                    },
-                    new Person
-                    {
-                        Id = 2,
-                        Name = "Jane Doe"
-                    }
-                );
+            if (await People.AnyAsync())
+                return;
 
-            modelBuilder.Entity<AstronautDuty>()
-                .HasData(
-                    new AstronautDuty
+            People.AddRange(
+                new Person { Name = "John Doe" },
+                new Person
+                {
+                    Name = "Jane Doe",
+                    AstronautDuties = new List<AstronautDuty>
                     {
-                        Id = 1,
-                        PersonId = 1,
-                        StartDate = DateTime.Now,
-                        Title = "Commander",
-                        Rank = "1LT"
+                        new AstronautDuty
+                        {
+                            StartDate = DateTime.Now,
+                            Title = "Commander",
+                            Rank = "1LT"
+                        }
                     }
-                );
+                }
+            );
+
+            await SaveChangesAsync();
         }
     }
 }

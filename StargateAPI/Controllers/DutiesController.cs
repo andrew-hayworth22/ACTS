@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using StargateAPI.Business.Commands;
 using StargateAPI.Business.Queries;
-using System.Net;
+using StargateAPI.Contracts;
 
 namespace StargateAPI.Controllers
 {
@@ -21,7 +21,7 @@ namespace StargateAPI.Controllers
         [HttpGet("")]
         public async Task<IActionResult> GetDutiesByName(string name)
         {
-            var result = await _mediator.Send(new GetPersonByNameQuery()
+            var result = await _mediator.Send(new GetDutiesByNameQuery()
             {
                 Name = name
             });
@@ -32,15 +32,14 @@ namespace StargateAPI.Controllers
         [HttpPost("")]
         public async Task<IActionResult> CreateDuty(string name, [FromBody] CreateDutyRequest request)
         {
-            var result = await _mediator.Send(new CreateAstronautDuty()
+            var result = await _mediator.Send(new CreateAstronautDutyCommand()
             {
                 Name = name,
                 Rank = request.Rank,
                 DutyTitle = request.DutyTitle,
-                DutyStartDate = request.DutyStartDate
+                DutyStartDate = request.DutyStartDate!.Value
             });
             return Ok(result);           
         }
-        public record CreateDutyRequest(string Rank, string DutyTitle, DateTime DutyStartDate);
     }
 }

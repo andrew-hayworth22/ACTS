@@ -4,7 +4,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace StargateAPI.Business.Data
 {
-    [Table("Duty")]
     public class AstronautDuty
     {
         public int Id { get; set; }
@@ -26,8 +25,10 @@ namespace StargateAPI.Business.Data
     {
         public void Configure(EntityTypeBuilder<AstronautDuty> builder)
         {
-            builder.HasKey(x => x.Id);
-            builder.Property(x => x.Id).ValueGeneratedOnAdd();
+            builder.ToTable("AstronautDuty");
+
+            builder.Property(d => d.Rank).IsRequired().HasMaxLength(FieldLengths.Rank);
+            builder.Property(d => d.Title).IsRequired().HasMaxLength(FieldLengths.Title);
         }
     }
 }

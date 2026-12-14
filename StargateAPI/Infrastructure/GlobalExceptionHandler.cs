@@ -21,14 +21,18 @@ namespace StargateAPI.Infrastructure
                 _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
             };
 
-            if (status >= 500) {
-                logger.LogError(exception, "Unhandled exception: {Method} {Path}", httpContext.Request.Method, httpContext.Request.Path);
-            }
-            else
-            {
-                logger.LogWarning(exception, "{ExceptionType}: {Message}", exception.GetType().Name, exception.Message);
-            }
+            var logLevel = status >= 500 ? LogLevel.Error : LogLevel.Warning;
 
+            logger.Log(
+                logLevel,
+                logLevel == LogLevel.Error ? exception : null,
+                "Request {Method} {Path} failed with {StatusCode}: {ExceptionType} {Message}",
+                httpContext.Request.Method,
+                httpContext.Request.Path,
+                status,
+                exception.GetType().Name,
+                exception.Message
+            );
 
             httpContext.Response.StatusCode = status;
 

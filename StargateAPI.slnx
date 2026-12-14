@@ -6,4 +6,8 @@
   </Folder>
   <Project Path="StargateAPI.Tests/StargateAPI.Tests.csproj" Id="a5640ab8-3ee1-4acf-80e3-691c3d81460e" />
   <Project Path="StargateAPI/StargateAPI.csproj" />
+  <Project Path="StargateUI/StargateUI.esproj">
+    <Build />
+    <Deploy />
+  </Project>
 </Solution>
