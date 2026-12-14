@@ -1,0 +1,89 @@
+<nav class="mb-6 text-sm" aria-label="Breadcrumb">
+  <a routerLink="/people" class="font-medium text-indigo-600 hover:text-indigo-500">← All people</a>
+</nav>
+
+@if (details.isLoading() && !details.hasValue()) {
+<div class="space-y-6 motion-safe:animate-pulse" aria-busy="true">
+  <div class="h-36 rounded-xl bg-slate-200"></div>
+  <div class="h-64 rounded-xl bg-slate-200"></div>
+</div>
+} @else if (notFound()) {
+<div class="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
+  <h1 class="text-lg font-semibold">No one named "{{ name() }}"</h1>
+  <p class="mt-1 text-sm text-slate-500">They may have been renamed, or the link is wrong.</p>
+  <a routerLink="/people" class="mt-4 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-500">Back to people</a>
+</div>
+} @else if (details.error()) {
+<div role="alert" class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm">
+  <p class="font-medium text-red-700">Could not load this person. Please try again.</p>
+  <button type="button" (click)="details.reload()"
+          class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+    Retry
+  </button>
+</div>
+} @else if (person(); as p) {
+<div class="space-y-6">
+  <!-- Header -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="flex flex-wrap items-center gap-3">
+      <h1 class="text-2xl font-semibold tracking-tight">{{ p.name }}</h1>
+      <app-status-badge [status]="status()" />
+    </div>
+
+    <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Rank</dt>
+        <dd class="mt-1 font-medium">{{ p.currentRank || '—' }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Current duty</dt>
+        <dd class="mt-1 font-medium">{{ p.currentDutyTitle || '—' }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Career start</dt>
+        <dd class="mt-1 font-medium">{{ (p.careerStartDate | date: 'mediumDate') ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Career end</dt>
+        <dd class="mt-1 font-medium">{{ (p.careerEndDate | date: 'mediumDate') ?? '—' }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Timeline -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="duty-history">
+    <h2 id="duty-history" class="text-lg font-semibold">Duty history</h2>
+
+    @if (duties().length === 0) {
+    <p class="mt-4 text-sm text-slate-500">No duties assigned yet.</p>
+    } @else {
+    <ol class="mt-6 space-y-6 border-l-2 border-slate-200 pl-6">
+      @for (duty of duties(); track duty.id) {
+      <li class="relative">
+        <span aria-hidden="true"
+              class="absolute -left-[33px] top-1 size-4 rounded-full border-2 border-white"
+              [class]="duty.current ? 'bg-emerald-500' : duty.retired ? 'bg-slate-500' : 'bg-slate-300'"></span>
+
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <p class="font-medium">{{ duty.title }}</p>
+          <span class="text-sm text-slate-500">{{ duty.rank }}</span>
+          @if (duty.current) {
+          <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Current</span>
+          }
+        </div>
+
+        <p class="mt-1 text-sm text-slate-500">
+          @if (duty.retired) {
+          Retired {{ duty.startDate | date: 'mediumDate' }}
+          } @else {
+          {{ duty.startDate | date: 'mediumDate' }} – {{ duty.endDate ? (duty.endDate | date: 'mediumDate') : 'Present' }}
+          · {{ duty.duration }}
+          }
+        </p>
+      </li>
+      }
+    </ol>
+    }
+  </section>
+</div>
+}

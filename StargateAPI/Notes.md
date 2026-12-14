@@ -10,22 +10,26 @@ If this were live in production, I would instead:
 - Keep the original endpoints working and ship the new design as a new API version.
 - Leave the initial migration untouched and add new migrations for each schema change.
 
-## Business logic assumptions
+### AI development tools are able to be used
 
-### 1. Operations should be idempotent for identical requests
+
+
+### Business logic assumptions
+
+#### 1. Operations should be idempotent for identical requests
 
 Assuming this service will be used by the third party mentioned in the README, we should gracefully handle retries/replays.
 
-### 2. Retired astronauts can no longer be assigned duties
+#### 2. Retired astronauts can no longer be assigned duties
 
 Once a person is retired, they cannot be assigned any further duties.
 This is enforced by checking the person's existing duties for a retired title before allowing a new duty to be assigned.
 
-### 3. The first duty assigned to a person cannot be retirement
+#### 3. The first duty assigned to a person cannot be retirement
 
 Retirement being the first duty resulted in a career end date one day before the start date, breaking our business rules.
 
-### 4. You can only backfill before the first duty
+#### 4. You can only backfill before the first duty
 
 Backfilling a duty between two existing duties would require adjusting the end date of the previous duty, which could lead to unwanted data manipulation.
 
